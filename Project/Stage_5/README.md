@@ -28,3 +28,14 @@ psql -U postgres -d turagentstvo -f 00_install_all.sql
 Скрипт `06` намеренно выдаёт ошибки (PK/FK/UNIQUE/CHECK) — это ожидаемые результаты проверок; каждая проверка откатывается транзакцией. Нагрузочный тест `08` тоже завершается ROLLBACK.
 
 **Файлы:** [Отчёт этапа 5 (docx)](<Этап 5. Реализация.docx>)
+
+
+## Скриншоты
+
+Кадры из видео-демонстрации (pgAdmin 4, база `turagentstvo`):
+
+| Файл | Что показывает |
+|---|---|
+| [`screenshots/01_tree_and_q1_hotels.jpg`](screenshots/01_tree_and_q1_hotels.jpg) | Дерево БД (14 таблиц) и запрос 1: подбор отелей Турции от 4 звёзд |
+| [`screenshots/02_q2_tour_composition.jpg`](screenshots/02_q2_tour_composition.jpg) | Запрос 2: состав путёвки № 1 — связи M:N «Путевка–Отель» и «Путевка–Перелет» |
+| [`screenshots/03_q3_pk_error.jpg`](screenshots/03_q3_pk_error.jpg) | Запрос 3: попытка добавить отель в путёвку дважды — ERROR по PK `Путевка_Отель_pkey` |
