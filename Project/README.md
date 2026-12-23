@@ -37,15 +37,3 @@
 
 Роли пользователей из ТЗ (`tur_client`, `tur_manager`, `tur_admin`) и права доступа — в [Stage_5/sql/03_views_roles.sql](Stage_5/sql/03_views_roles.sql).
 
-## Как развернуть базу
-
-1. Установите PostgreSQL 14+ (подойдёт pgAdmin или psql).
-2. Выполните скрипты из [`Stage_5/sql`](Stage_5/sql) по порядку — или одним мастер-скриптом:
-
-```bash
-createdb -E UTF8 turagentstvo
-cd Stage_5/sql
-psql -U postgres -d turagentstvo -f 00_install_all.sql
-```
-
-`00_install_all.sql` выполняет: схему (14 таблиц, 21 индекс) → триггеры бизнес-правил → представления и роли → тестовые данные → запросы из ТЗ → 13 проверок ограничений (часть намеренно вызывает ошибки) → DML-операции с выгрузкой отчётов в CSV → нагрузочный тест (2 000 путёвок, EXPLAIN ANALYZE, полный откат).
